@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071c35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Mikulskagame — мой мир</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+ --bg:#071525;--panel:#0d2740;--panel2:#103653;--ice:#72e6f2;--cyan:#32c7d7;
+ --blue:#5da8ff;--green:#39c7a0;--wine:#8f3d5a;--text:#effaff;--muted:#9bb8ca;
+ --gold:#e8c56a;--line:rgba(170,235,255,.14);--shadow:0 18px 50px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box} body{margin:0;background:
+ radial-gradient(circle at 15% 0%,rgba(62,191,222,.18),transparent 32%),
+ radial-gradient(circle at 90% 15%,rgba(55,121,255,.16),transparent 35%),
+ linear-gradient(180deg,#061421 0%,#081b2e 60%,#071525 100%);
+ color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ min-height:100vh;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0}.app{width:min(100%,520px);margin:auto;padding:16px 14px 34px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px;color:#baf7ff}.weather{font-size:12px;color:var(--muted);text-align:right}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;background:linear-gradient(160deg,rgba(18,59,84,.9),rgba(8,26,47,.96));box-shadow:var(--shadow);padding:18px}
+.hero h1{font-size:26px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}
+.scene{height:300px;margin:14px -4px 0;position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#79c8ee 0%,#b7e6f7 58%,#d9c19a 58%,#b48b58 100%);}
+.sun{position:absolute;right:24px;top:20px;width:50px;height:50px;border-radius:50%;background:#fff1a8;box-shadow:0 0 35px rgba(255,232,140,.85)}
+.ground{position:absolute;left:-10%;right:-10%;bottom:-24px;height:105px;border-radius:50% 50% 0 0;background:linear-gradient(#b98a55,#8b633f)}
+.house{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:18%;min-width:62px;max-width:92px;height:66px;background:#6f5b4b;border:3px solid #3e5869;border-radius:7px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.roof{position:absolute;left:-11px;top:-38px;width:calc(100% + 22px);height:46px;background:#3a302d;clip-path:polygon(50% 0,100% 100%,0 100%);border:3px solid #22384d}
+.window{position:absolute;top:20px;width:18px;height:18px;background:#b8f7ff;border:3px solid #4b6677;box-shadow:0 0 18px rgba(100,235,255,.6)}
+.w1{left:7px}.w2{right:7px}.door{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:20px;height:46px;background:#4d3d45;border:3px solid #334a58;border-bottom:0;border-radius:4px 4px 0 0}
+.avatar{position:absolute;left:50%;bottom:35px;transform:translateX(-50%);z-index:4;width:28px;height:52px}
+.head{width:21px;height:21px;margin:auto;border-radius:50%;background:#b87962;border:2px solid #6f4d4a}
+.hair{position:absolute;left:3px;top:0;width:23px;height:13px;background:#2c2931;border-radius:18px 18px 5px 5px}
+.body{position:absolute;left:4px;top:20px;width:20px;height:31px;border-radius:12px 12px 7px 7px;background:#546b7e;border:2px solid #30495b}
+.scarf{position:absolute;left:1px;top:23px;width:26px;height:6px;background:#8f3d5a;border-radius:5px}
+.avatar .shine{display:none}.eye{position:absolute;top:9px;width:3px;height:3px;border-radius:50%;background:#241d1d}.e1{left:6px}.e2{right:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.stat{background:rgba(5,22,39,.62);border:1px solid var(--line);border-radius:16px;padding:10px}.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:var(--muted)}
+.card{margin-top:12px;border:1px solid var(--line);border-radius:24px;background:rgba(10,34,54,.82);box-shadow:var(--shadow);padding:16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-title b{font-size:16px}.section-link{background:none;padding:0;cursor:pointer;font-weight:800;color:var(--text)}.section-title span{font-size:11px;color:var(--muted)}
+.wheel-wrap{display:flex;justify-content:center;position:relative;padding:6px 0 12px}.wheel{width:210px;height:210px;border-radius:50%;border:8px solid #1d5871;background:conic-gradient(#36c7d7 0deg 60deg,#287bb5 60deg 120deg,#35a69e 120deg 180deg,#315caa 180deg 240deg,#8f3d5a 240deg 300deg,#5b7aa6 300deg 360deg);box-shadow:0 0 35px rgba(67,218,238,.18),inset 0 0 0 2px rgba(255,255,255,.1);position:relative;display:grid;place-items:center;transition:transform 1.8s cubic-bezier(.15,.85,.25,1)}
+.wheel:after{content:"";width:92px;height:92px;border-radius:50%;background:#081d30;border:2px solid rgba(150,240,255,.25);box-shadow:inset 0 0 25px rgba(0,0,0,.35)}
+.pointer{position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:24px solid var(--gold);z-index:5;filter:drop-shadow(0 3px 6px #000)}
+.wheel-labels{position:absolute;inset:0;font-size:12px;font-weight:800}.wheel-labels i{position:absolute;font-style:normal;transform:translate(-50%,-50%);color:#fff;text-shadow:0 1px 5px #000}
+.spin{display:block;width:100%;margin-top:4px;padding:14px;border-radius:16px;background:linear-gradient(90deg,#1fa9bd,#3378c9);font-weight:800;box-shadow:0 10px 24px rgba(32,161,208,.22);cursor:pointer}
+.mode{display:flex;gap:8px;margin-bottom:10px}.mode button{flex:1;padding:10px;border-radius:13px;background:#0a2136;border:1px solid var(--line);color:var(--muted);cursor:pointer}.mode button.active{background:rgba(50,199,215,.16);color:#dffcff;border-color:rgba(114,230,242,.4)}
+.category-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cat{padding:12px;border-radius:15px;background:#0a2136;border:1px solid var(--line);cursor:pointer;text-align:left}.cat.active{border-color:var(--ice);box-shadow:0 0 0 1px rgba(114,230,242,.15) inset}.cat small{display:block;color:var(--muted);margin-top:3px}
+.timer{display:none;text-align:center;padding:12px}.timer.show{display:block}.time{font-size:52px;font-weight:900;letter-spacing:.04em}.progress{height:8px;background:#082033;border-radius:8px;overflow:hidden}.progress > div{height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--green));transition:width .4s}.stop{margin-top:12px;padding:11px 16px;border-radius:13px;background:#3b1d2b;border:1px solid rgba(143,61,90,.6);cursor:pointer}
+.rewards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.reward{background:linear-gradient(160deg,#0b2740,#071c31);border:1px solid var(--line);border-radius:16px;padding:12px;min-height:124px;transition:.25s}
+.reward.unlocked{border-color:rgba(114,230,242,.55);box-shadow:0 0 24px rgba(50,199,215,.12)}
+.reward .icon{height:48px;display:flex;align-items:center}
+.reward .icon svg{width:43px;height:43px;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+.reward.locked .icon{filter:grayscale(1);opacity:.45}
+.reward b{display:block;margin-top:4px;font-size:13px}
+.reward span{font-size:10px;color:var(--muted)}
+.progressbar{height:7px;border-radius:7px;background:#071b2d;margin-top:8px;overflow:hidden}.progressbar div{height:100%;background:linear-gradient(90deg,#32c7d7,#39c7a0);width:30%}
+.log{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.log:last-child{border-bottom:0}.log span{color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#0e3048;border:1px solid rgba(114,230,242,.35);padding:12px 16px;border-radius:15px;box-shadow:var(--shadow);z-index:20;transition:.25s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:370px){.wheel{width:190px;height:190px}.scene{height:210px}}
+
+.modal{position:fixed;inset:0;z-index:50;background:rgba(2,10,18,.78);backdrop-filter:blur(10px);display:none;padding:18px 12px}
+.modal.open{display:block}
+.modal-sheet{height:100%;max-width:720px;margin:auto;background:linear-gradient(180deg,#071d31,#061423);border:1px solid rgba(114,230,242,.28);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 80px rgba(0,0,0,.5)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px;border-bottom:1px solid rgba(114,230,242,.14)}
+.modal-head h2{margin:0;font-size:20px}.close{border:0;background:#102c43;color:#dffaff;border-radius:12px;width:40px;height:40px;font-size:22px}
+.modal-body{overflow:auto;padding:14px 16px 32px}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upgrade{background:linear-gradient(145deg,#0b2943,#071b2e);border:1px solid rgba(114,230,242,.16);border-radius:17px;padding:12px;min-height:142px}
+.upgrade h3{font-size:14px;margin:5px 0}.upgrade p{font-size:11px;color:var(--muted);margin:0 0 8px}.upgrade .price{font-weight:800;color:#9cf3ff}
+.upgrade button{margin-top:9px;width:100%;border:0;border-radius:10px;padding:9px;background:linear-gradient(90deg,#1db5c9,#3c8de0);color:white;font-weight:800}
+.upgrade button:disabled{opacity:.35}
+.level-note{font-size:12px;color:var(--muted);margin:4px 0 14px}
+.person-preview{display:flex;align-items:center;gap:14px;background:#0a253d;border:1px solid rgba(114,230,242,.16);border-radius:18px;padding:14px;margin-bottom:14px}
+.person-preview .mini-avatar{width:62px;height:62px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4c7a5 0 25%,#55332c 26% 47%,#1c2530 48%);border:2px solid #5fe8ff;box-shadow:0 0 22px rgba(95,232,255,.18)}
+.person-preview b{display:block}.person-preview span{font-size:11px;color:var(--muted)}
+.more{width:100%;margin-top:12px;padding:12px;border-radius:13px;border:1px solid rgba(114,230,242,.25);background:#0b2943;color:#dffaff;font-weight:800}
+.section-link{cursor:pointer}.avatar{cursor:pointer}
+.tiny-card{background:#0a243b;border:1px solid rgba(114,230,242,.14);border-radius:17px;padding:14px}
+.tiny-card p{color:var(--muted);font-size:12px;margin:5px 0 10px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="brand">MIKULSKAGAME</div><div class="weather" id="weather">Seeheim · ясное небо ☀️</div></div>
+
+<section class="hero" id="worldSection">
+<h1>Твой мир растёт вместе с тобой</h1>
+<div class="sub" id="greeting">Каждая завершённая минута превращается в прогресс.</div>
+<div class="scene" id="scene">
+<div class="sun"></div><div class="ground"></div>
+<div class="house" id="house"><div class="roof"></div><div class="window w1"></div><div class="window w2"></div><div class="door"></div></div>
+<div class="avatar" id="avatar"><div class="hair"></div><div class="head"><i class="eye e1"></i><i class="eye e2"></i></div><div class="scarf"></div><div class="body"></div></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="coins">0 🪙</b><span>монеты</span></div>
+<div class="stat"><b id="xp">0 XP</b><span>опыт</span></div>
+<div class="stat"><b id="level">Ур. 1</b><span>уровень</span></div>
+</div>
+</section>
+
+<section class="card" id="sessionSection">
+<div class="section-title"><b>Колесо времени</b><span id="selectedMode">Дело</span></div>
+<div class="mode"><button class="active" data-mode="work">💎 Дело</button><button data-mode="rest">☕ Отдых</button></div>
+<div class="category-grid">
+<button class="cat active" data-cat="home">🏠 Домашние дела<small>Порядок и быт</small></button>
+<button class="cat" data-cat="book">📖 Книги<small>Чтение</small></button>
+<button class="cat" data-cat="art">🎨 Творчество<small>Рисование и идеи</small></button>
+<button class="cat" data-cat="de">🇩🇪 Немецкий<small>Слова, грамматика, речь</small></button>
+</div>
+<div class="wheel-wrap"><div class="pointer"></div><div class="wheel" id="wheel"><div class="wheel-labels" id="labels"></div></div></div>
+<button class="spin" id="spin">Крутить колесо</button>
+<div class="timer" id="timer"><div class="time" id="time">00:00</div><div class="progress"><div id="bar"></div></div><button class="stop" id="stop">Завершить досрочно</button></div>
+</section>
+
+<section class="card">
+<div class="section-title"><button class="section-link" id="openDevelopment" type="button">🏡 Развитие</button><span id="worldStatus">Уровень мира 1</span></div>
+<div class="sub">Открой, чтобы увидеть огромный каталог улучшений дома и территории.</div>
+<div class="tiny-card" style="margin-top:12px">
+<b>🏡 Дом · 🌳 Территория · 🌷 Сад · 🚗 Декор</b>
+<p>Развитие продолжается по уровням. Новые улучшения появляются постепенно.</p>
+<button class="more" id="openDevelopment2">Открыть развитие</button>
+</div>
+</section>
+
+<section class="card">
+<div class="section-title"><button class="section-link" id="openCharacter" type="button">👤 Персонаж</button><span>Внешность и стиль</span></div>
+<div class="sub">Нажми, чтобы открыть одежду, причёски и другие улучшения персонажа.</div>
+<div class="tiny-card" style="margin-top:12px"><button class="more" id="openCharacter2">Открыть персонажа</button></div>
+</section>
+
+<section class="card" id="cupsSection">
+<div class="section-title"><button class="section-link" id="openAchievements" type="button">🏆 Достижения</button><span id="achievementCount">0/300</span></div>
+<div class="sub">Все достижения находятся в отдельном каталоге, чтобы не занимать весь экран мира.</div>
+<div class="tiny-card" style="margin-top:12px"><button class="more" id="openAchievements2">Открыть все достижения</button></div>
+</section>
+
+<section class="card" id="statsSection">
+<div class="section-title"><b class="section-link" id="openStats">📊 Статистика</b><span>за всё время</span></div>
+<div id="statsText" class="sub"></div><div class="level-note">Сохранение: автоматически на этом телефоне. Облачной синхронизации пока нет.</div>
+<div id="logs"></div>
+</section>
+
+
+<div class="modal" id="developmentModal">
+<div class="modal-sheet"><div class="modal-head"><h2>🏡 Развитие мира</h2><button class="close" data-close="developmentModal">×</button></div>
+<div class="modal-body"><div class="level-note" id="devLevelNote"></div><div class="detail-grid" id="upgradeList"></div><button class="more" id="loadMoreUpgrades">Показать ещё улучшения</button></div></div></div>
+
+<div class="modal" id="characterModal">
+<div class="modal-sheet"><div class="modal-head"><h2>👤 Персонаж</h2><button class="close" data-close="characterModal">×</button></div>
+<div class="modal-body"><div class="person-preview"><div class="mini-avatar"></div><div><b id="characterLevel">Уровень персонажа 1</b><span>Внешность развивается вместе с XP.</span></div></div>
+<div class="detail-grid" id="characterList"></div></div></div></div>
+
+<div class="modal" id="statsModal"><div class="modal-sheet"><div class="modal-head"><h2>📊 Статистика</h2><button class="close" data-close="statsModal">×</button></div><div class="modal-body"><div class="stats" style="margin-top:0"><div class="stat"><b id="mSessions">0</b><span>сессий</span></div><div class="stat"><b id="mMinutes">0</b><span>минут</span></div><div class="stat"><b id="mStreak">0</b><span>дней серии</span></div></div><div class="level-note" style="margin-top:14px">Данные сохраняются на этом устройстве автоматически.</div><div id="mLogs"></div></div></div></div>
+<div class="modal" id="achievementsModal">
+<div class="modal-sheet"><div class="modal-head"><h2>🏆 Все достижения</h2><button class="close" data-close="achievementsModal">×</button></div>
+<div class="modal-body"><div class="level-note">300 достижений · полученные отмечены светом</div><div class="rewards" id="achievementCatalog"></div></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY='icehaven-v1';
+const state=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ coins:0,xp:0,level:1,totalMinutes:0,restMinutes:0,sessions:0,days:0,streak:0,lastDate:null,
+ categories:{home:0,book:0,art:0,de:0},logs:[],world:1,upgrades:0,upgradeItems:[],achievements:[]
+};
+const durations=[10,12,15,18,20,22,25,27,30];
+const labels=document.getElementById('labels');
+durations.forEach((n,i)=>{const a=(i/durations.length)*Math.PI*2-Math.PI/2;const r=82;
+let x=50+Math.cos(a)*r/2.1,y=50+Math.sin(a)*r/2.1;
+const el=document.createElement('i');el.textContent=n;el.style.left=x+'%';el.style.top=y+'%';labels.appendChild(el)});
+let mode='work',cat='home',timer=null,remaining=0,total=0,spinning=false;
+
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+
+const achievementDefs=[];
+function addAchievement(id,title,condition,target,tier){achievementDefs.push({id,title,condition,target,tier});}
+const sessionNames=['Первый шаг','Разгон','В ритме','Не остановилась','Хорошее начало','Держу темп','Стабильность','Рабочий настрой','День за днём','Уверенный ход'];
+for(let i=1;i<=60;i++){const tier=i<5?1:i<15?2:i<30?3:i<50?4:5;addAchievement('s'+i,sessionNames[(i-1)%10]+(i>10?' · '+i:''),()=>state.sessions>=i,`${i} ${i===1?'сессия':'сессий'}`,tier);}
+for(let i=1;i<=50;i++){const n=i*10,tier=i<5?1:i<15?2:i<30?3:i<45?4:5;addAchievement('m'+i,`Минута за минутой · ${n}`,()=>state.totalMinutes>=n,`${n} минут`,tier);}
+for(let i=1;i<=50;i++){const n=i*10,tier=i<5?1:i<15?2:i<30?3:i<45?4:5;addAchievement('c'+i,`Копилка · ${n}`,()=>state.coins>=n,`${n} монет`,tier);}
+for(let i=2;i<=41;i++){const tier=i<5?1:i<10?2:i<20?3:i<30?4:5;addAchievement('st'+i,`Серия · ${i} дней`,()=>state.streak>=i,`${i} дней подряд`,tier);}
+for(let i=1;i<=20;i++){const tier=i<4?1:i<8?2:i<13?3:i<17?4:5;addAchievement('w'+i,`Создатель мира · ${i}`,()=>state.upgrades>=i,`${i} улучшений мира`,tier);}
+for(let i=2;i<=21;i++){const tier=i<5?1:i<9?2:i<14?3:i<18?4:5;addAchievement('l'+i,`Новый уровень · ${i}`,()=>state.level>=i,`Уровень ${i}`,tier);}
+const cats=[['home','Дом и порядок'],['book','Книжный путь'],['art','Творческая искра'],['de','Немецкий путь'],['rest','Отдых с пользой']];
+for(const [key,label] of cats){for(let i=1;i<=12;i++){const n=i*5,tier=i<3?1:i<6?2:i<9?3:i<11?4:5;const condition=key==='rest'?()=>state.restMinutes>=n:()=>state.categories[key]>=n;addAchievement(key+i,`${label} · ${n}`,condition,`${n} минут`,tier);}}
+
+function render(){
+document.getElementById('coins').textContent=state.coins+' 🪙';
+document.getElementById('xp').textContent=state.xp+' XP';
+document.getElementById('level').textContent='Ур. '+state.level;
+document.getElementById('worldStatus').textContent='Уровень мира '+state.world;
+document.getElementById('statsText').innerHTML=`Завершено: <b>${state.sessions}</b> сессий · <b>${state.totalMinutes}</b> минут · текущая серия: <b>${state.streak}</b> дней`;
+document.getElementById('logs').innerHTML=state.logs.slice(-5).reverse().map(x=>`<div class="log"><div>${x.icon} ${x.title}</div><span>${x.min} мин · ${x.reward}</span></div>`).join('');
+const unlockedCount=achievementDefs.filter(a=>a.condition()).length;
+document.getElementById('achievementCount').textContent=unlockedCount+'/'+achievementDefs.length;
+if(document.getElementById('mSessions')){document.getElementById('mSessions').textContent=state.sessions;document.getElementById('mMinutes').textContent=state.totalMinutes;document.getElementById('mStreak').textContent=state.streak;document.getElementById('mLogs').innerHTML=state.logs.slice(-12).reverse().map(x=>`<div class="log"><div>${x.icon} ${x.title}</div><span>${x.min} мин · ${x.reward}</span></div>`).join('');}
+}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2300)}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('selectedMode').textContent=mode==='work'?'Дело':'Отдых';});
+document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{cat=b.dataset.cat;document.querySelectorAll('[data-cat]').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
+document.getElementById('spin').onclick=()=>{
+ if(spinning||timer)return;spinning=true;
+ const chosen=durations[Math.floor(Math.random()*durations.length)];
+ const extra=1440+Math.random()*720;document.getElementById('wheel').style.transform=`rotate(${extra}deg)`;
+ setTimeout(()=>{spinning=false;startTimer(chosen)},1900);
+};
+function startTimer(min){
+total=remaining=min*60;document.getElementById('timer').classList.add('show');document.getElementById('spin').disabled=true;
+tick();
+timer=setInterval(tick,1000);
+}
+function tick(){
+document.getElementById('time').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');
+document.getElementById('bar').style.width=((total-remaining)/total*100)+'%';
+if(remaining<=0){clearInterval(timer);timer=null;finish(Math.floor(total/60));return} remaining--;
+}
+document.getElementById('stop').onclick=()=>{clearInterval(timer);timer=null;document.getElementById('timer').classList.remove('show');document.getElementById('spin').disabled=false;toast('Сессия не завершена — монеты не начислены.');};
+function finish(min){
+document.getElementById('timer').classList.remove('show');document.getElementById('spin').disabled=false;
+if(mode==='work'){
+state.coins+=min;state.xp+=min;state.totalMinutes+=min;state.sessions++;state.categories[cat]+=min;state.upgrades+=Math.floor((state.coins+1)/50);
+const d=new Date().toISOString().slice(0,10);
+if(state.lastDate!==d){state.streak=state.lastDate===new Date(Date.now()-86400000).toISOString().slice(0,10)?state.streak+1:1;state.lastDate=d}
+const icon={home:'🏠',book:'📖',art:'🎨',de:'🇩🇪'}[cat];
+state.logs.push({icon,title:{home:'Домашние дела',book:'Книги',art:'Творчество',de:'Немецкий'}[cat],min,reward:'+'+min+' 🪙'});
+state.world=Math.max(1,Math.floor(state.upgrades/3)+1);
+while(state.xp>=state.level*100){state.xp-=state.level*100;state.level++}
+save();toast('Отлично! +'+min+' 🪙 и +'+min+' XP');
+}else{state.restMinutes+=min;save();toast('Отдых завершён. Награда — сам отдых ☕');}
+}
+function setStaticWeather(){
+ document.body.classList.add('day');
+ document.getElementById('weather').textContent='Seeheim · ясное небо ☀️';
+ document.getElementById('greeting').textContent='Солнечный день — твой мир ждёт новых улучшений.';
+}
+
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.getElementById('avatar')?.addEventListener('click',()=>{renderCharacter();openModal('characterModal')});
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)closeModal(b.dataset.close);});
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+['openDevelopment','openDevelopment2'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{renderUpgrades();openModal('developmentModal')}));
+['openCharacter','openCharacter2'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>{renderCharacter();openModal('characterModal')}));
+document.getElementById('openAchievements')?.addEventListener('click',()=>{renderAchievementCatalog();openModal('achievementsModal')});
+document.getElementById('openAchievements2')?.addEventListener('click',()=>{renderAchievementCatalog();openModal('achievementsModal')});
+document.addEventListener('click',e=>{const b=e.target.closest('#openAchievements,#openAchievements2');if(b){e.preventDefault();renderAchievementCatalog();openModal('achievementsModal')}});
+document.getElementById('openStats')?.addEventListener('click',()=>{render();openModal('statsModal')});
+
+let upgradeCount=24;
+const upgradeKinds=[
+['🏠','Фасад','Дом'],
+['🌳','Садовое дерево','Сад'],
+['🌷','Цветочная клумба','Сад'],
+['🪟','Большие окна','Дом'],
+['🪨','Каменная дорожка','Территория'],
+['💡','Садовые фонари','Территория'],
+['🪑','Скамейка','Сад'],
+['🌲','Хвойное дерево','Сад'],
+['🌿','Живая изгородь','Территория'],
+['🚪','Новая дверь','Дом'],
+['🏡','Терраса','Дом'],
+['⛲','Фонтан','Сад'],
+['🪵','Дровяной сарай','Территория'],
+['🛋️','Уютная гостиная','Дом'],
+['📚','Книжная комната','Дом'],
+['🎨','Студия творчества','Дом'],
+['🇩🇪','Кабинет немецкого','Дом'],
+['🌌','Северное сияние','Территория'],
+['🐕','Домашний питомец','Территория'],
+['🚗','Машина','Территория']
+];
+function upgradeCost(i){return Math.round(20*Math.pow(1.055,i-1));}
+function renderUpgrades(){
+ document.getElementById('devLevelNote').textContent=`Уровень мира ${state.world} · куплено улучшений: ${state.upgrades} · монеты: ${state.coins}`;
+ const box=document.getElementById('upgradeList'); box.innerHTML='';
+ for(let i=1;i<=upgradeCount;i++){
+  const k=upgradeKinds[(i-1)%upgradeKinds.length], cost=upgradeCost(i);
+  const bought=state.upgradeItems?.includes(i);
+  const div=document.createElement('div');div.className='upgrade';
+  div.innerHTML=`<div style="font-size:26px">${k[0]}</div><h3>${k[1]} ${i>20?'· '+i:''}</h3><p>${k[2]} · улучшение мира</p><span class="price">${bought?'Получено':cost+' 🪙'}</span><button ${bought||state.coins<cost?'disabled':''}>${bought?'Установлено':'Купить'}</button>`;
+  if(!bought) div.querySelector('button').onclick=()=>buyUpgrade(i,cost);
+  box.appendChild(div);
+ }
+}
+function buyUpgrade(i,cost){
+ if(state.coins<cost)return;
+ state.coins-=cost; state.upgrades++;
+ if(!state.upgradeItems)state.upgradeItems=[];
+ state.upgradeItems.push(i);
+ state.world=1+Math.floor(state.upgrades/10);
+ save(); renderUpgrades(); toast('🏡 Улучшение добавлено в мир');
+}
+document.getElementById('loadMoreUpgrades').addEventListener('click',()=>{upgradeCount+=24;renderUpgrades()});
+
+const characterItems=[
+['👕','Базовая одежда',1,0],['🧥','Тёплая куртка',2,50],['👗','Стильный образ',4,150],['👑','Премиальный образ',7,350],
+['💇','Новая причёска',3,100],['✨','Ухоженный стиль',5,220],['💎','Алмазный образ',10,700],['👜','Аксессуары',12,1000],
+['👢','Зимние сапоги',6,280],['🧣','Северный шарф',8,450],['🌟','Эксклюзивный стиль',15,1500],['💠','Редкий образ',20,3000]
+];
+function renderCharacter(){
+ document.getElementById('characterLevel').textContent=`Уровень персонажа ${state.level}`;
+ const box=document.getElementById('characterList');box.innerHTML='';
+ characterItems.forEach((x,idx)=>{
+  const unlocked=state.level>=x[2];
+  const div=document.createElement('div');div.className='upgrade';
+  div.innerHTML=`<div style="font-size:26px">${x[0]}</div><h3>${x[1]}</h3><p>Требуется уровень ${x[2]}</p><span class="price">${unlocked?'Доступно':x[3]+' XP'}</span><button disabled>${unlocked?'Выбрать':'Заблокировано'}</button>`;
+  box.appendChild(div);
+ });
+}
+function trophySvg(tier, unlocked){
+const c=tier===5?['#dffaff','#5fe8ff']:tier===4?['#f8f1c2','#e6c55e']:tier===3?['#fff0c0','#d89b35']:tier===2?['#e8edf3','#8fa6b8']:['#c58a69','#7c4c3b'];
+return `<svg viewBox="0 0 64 64" aria-hidden="true" style="${unlocked?'filter:drop-shadow(0 0 5px '+c[0]+')':'filter:grayscale(1);opacity:.45'}">
+<defs><linearGradient id="cup${tier}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient></defs>
+<path d="M18 10h28v8c0 12-5 18-14 20-9-2-14-8-14-20z" fill="url(#cup${tier})" stroke="#183047" stroke-width="2"/>
+<path d="M18 15H9c0 10 4 15 12 16M46 15h9c0 10-4 15-12 16" fill="none" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/>
+<path d="M32 38v10M22 53h20M26 48h12" stroke="${c[1]}" stroke-width="4" stroke-linecap="round"/>
+<circle cx="32" cy="21" r="5" fill="rgba(255,255,255,.28)"/>
+</svg>`;
+}
+function renderAchievementCatalog(){
+ const box=document.getElementById('achievementCatalog');box.innerHTML='';
+ achievementDefs.forEach(a=>{
+  const ok=a.condition(), div=document.createElement('div');div.className='reward '+(ok?'unlocked':'locked');
+  div.innerHTML=`<div class="icon">${trophySvg(a.tier,ok)}</div><b>${a.title}</b><span>${ok?'Получено':'Цель: '+a.target}</span>`;
+  box.appendChild(div);
+ });
+}
+
+render();setStaticWeather();
+</script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script>
+</body>
+</html>
